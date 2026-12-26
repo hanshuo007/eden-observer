@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' wss://broker.connectmq.com:8084 wss://broker.emqx.io:8084; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e4e8eb">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="实时观察 EDEN-001 在 MuJoCo 中自主起身。拖动旋转，滚轮或双指缩放。">
+<title>EDEN 001 · 实时观察</title>
+<link rel="icon" href="./eden.svg">
+<link rel="stylesheet" href="./viewer-bcd3c9f3903b.css">
+<script src="./viewer-e1ce52d30dc0.js" defer></script>
+</head>
+<body>
+<main id="stage" aria-label="EDEN-001 三维观察空间">
+  <canvas id="world" tabindex="0" aria-label="单人三维视口。拖动旋转，双指或滚轮缩放，双击回正，H 隐藏界面"></canvas>
+  <div id="shade"></div>
+  <div id="ui">
+    <header>
+      <div class="identity">
+        <div class="word"><svg class="logo" viewBox="0 0 37 34" aria-hidden="true"><path fill="currentColor" d="M6 0h31l-5.7 7.6H.3zm0 13h25l-5.7 7.6H.3zm0 13h31l-5.7 7.6H.3z"/></svg><h1>EDEN<span>001</span></h1></div>
+        <div class="line" role="status"><i id="stateDot"></i><span id="signal">正在连接</span><b id="mode">独立推理</b></div>
+      </div>
+      <div class="topActions glass">
+        <button id="info" aria-label="观察数据" aria-controls="details" aria-expanded="false" data-tip="观察数据 · I"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></button>
+        <button id="share" aria-label="复制观看链接" data-tip="复制观看链接"><svg viewBox="0 0 24 24"><path d="M9.5 14.5l5-5M7.7 11 5 13.7a3.8 3.8 0 0 0 5.3 5.3l2.7-2.7M11 7.7 13.7 5A3.8 3.8 0 0 1 19 10.3L16.3 13"/></svg></button>
+        <button id="fullscreen" aria-label="全屏" data-tip="全屏 · F"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4"/></svg></button>
+        <button id="hide" aria-label="隐藏界面" data-tip="隐藏界面 · H"><svg viewBox="0 0 24 24"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+    </header>
+    <section id="details" aria-label="观察数据" class="glass" hidden>
+      <div class="heading"><h2>观察数据</h2><button id="close" aria-label="关闭数据"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+      <p id="source">等待观察源接入</p>
+      <dl>
+        <div><dt id="stepsLabel">策略步数</dt><dd id="steps">—</dd></div>
+        <div><dt>训练状态</dt><dd id="learn">—</dd></div>
+        <div><dt>当前课程</dt><dd id="course">—</dd></div>
+        <div><dt>第二代采样</dt><dd id="count">—</dd></div>
+        <div><dt>策略已更新</dt><dd id="updated">—</dd></div>
+        <div><dt>本课最近通过</dt><dd id="lastEval">—</dd></div>
+        <div><dt>初始姿态</dt><dd id="pose">—</dd></div>
+        <div><dt>回合时间</dt><dd id="sim">—</dd></div>
+        <div><dt>骨盆高度</dt><dd id="hip">—</dd></div>
+        <div><dt>重心高度</dt><dd id="com">—</dd></div>
+        <div><dt>足底接触</dt><dd id="feet">—</dd></div>
+        <div><dt>连续稳站</dt><dd id="held">—</dd></div>
+        <div><dt>实时信号</dt><dd id="transport">—</dd></div>
+      </dl>
+      <p id="scope">仅供观察。回合重置与重新站稳分开标记。</p>
+    </section>
+    <div id="notice" class="glass" role="status" hidden></div>
+    <div class="lower">
+      <div id="measure" hidden><span id="movement">—</span><span id="clock">—</span></div>
+      <nav class="dock" aria-label="观察控制">
+        <button id="play" aria-label="暂停观看" data-tip="暂停观看 · 空格" disabled><svg viewBox="0 0 24 24" class="fill"><path id="playing" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+        <button id="live" aria-label="回到最新画面" data-tip="回到最新画面" disabled><i></i><span id="rate">1×</span></button>
+        <div class="rule"></div>
+        <button id="camera" aria-label="选择视角" aria-controls="views" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6.8h3.2L9 4h6l1.8 2.8H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.6"/></svg><span id="viewname">自由</span><svg class="tiny" viewBox="0 0 16 16"><path d="m4 10 4-4 4 4"/></svg></button>
+        <button id="rig" aria-label="显示骨架" data-tip="显示骨架 · B" aria-pressed="false"><svg viewBox="0 0 24 24"><g><path d="M6.2 8.5 10.5 5m3 0 4.3 3.5m0 6.9-4.3 3.5m-3 0-4.3-3.5m-1.5-4.1v1.5m14.6-1.5v1.5M12 6.3v4m-5.4.2 3.7 1m3.4 0 3.7-1M12 14v3.5"/></g><circle cx="12" cy="4" r="2"/><circle cx="4.6" cy="9.5" r="2"/><circle cx="19.4" cy="9.5" r="2"/><circle cx="4.6" cy="14.8" r="1.8"/><circle cx="19.4" cy="14.8" r="1.8"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="12" r="1.7"/></svg></button>
+        <button id="center" aria-label="恢复视角" data-tip="恢复视角 · R"><svg viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="4"/></svg></button>
+        <section id="views" aria-label="选择观察视角" hidden>
+          <button data-view="free" aria-pressed="true">自由<span>1</span></button>
+          <button data-view="front">正面<span>2</span></button>
+          <button data-view="side">侧面<span>3</span></button>
+          <button data-view="above">俯视<span>4</span></button>
+          <button data-view="orbit">环绕<span>5</span></button>
+        </section>
+      </nav>
+      <div class="scale"><svg viewBox="0 0 50 9"><path d="M1 1v7m48-7v7M1 6h48M25 3v3"/></svg>主格 1 m</div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </div>
+  <div id="error" role="alert" hidden>当前设备无法创建 3D 视口。请使用支持 WebGL 2 的浏览器并开启硬件加速。</div>
+  <noscript>需要启用 JavaScript 才能观察实时物理画面。</noscript>
+</main>
+</body>
+</html>
