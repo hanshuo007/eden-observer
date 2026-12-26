@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="17" fill="#182327"/><path fill="#eff6f5" d="M20 15h31l-6 8H14zm0 13h25l-6 8H14zm0 13h31l-6 8H14z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>RL simulator</title>
+  <defs>
+    <linearGradient id="jade" x1="16" y1="0" x2="98" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#31595b"/>
+      <stop offset=".55" stop-color="#123338"/>
+      <stop offset="1" stop-color="#0a2026"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="18" y1="0" x2="55" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".54"/>
+      <stop offset=".45" stop-color="#bde7df" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#051c20" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#jade)" stroke="url(#rim)" stroke-width="1.6"
+        d="M64 2 C92 2 106 2 116 12 C126 22 126 36 126 64 C126 92 126 106 116 116 C106 126 92 126 64 126 C36 126 22 126 12 116 C2 106 2 92 2 64 C2 36 2 22 12 12 C22 2 36 2 64 2Z"/>
+  <path fill="#f5fcf9"
+        d="M24 28 H71 C91 28 104 38 104 55 C104 67 97 76 83 80 L101 100 H89 C82 100 78 98 73 92 L50 65 H72 C90 65 90 45 72 45 H41 Q24 45 24 28Z"
+        data-small="M24 24 H72 C92 24 104 36 104 55 Q104 73 84 80 L104 104 H90 Q82 104 76 96 L50 64 H72 C92 64 92 40 72 40 H40 Q24 40 24 24Z"/>
+  <path fill="#a4ead7"
+        d="M24 53 H41 V76 Q41 83 48 83 H54 L68 100 H44 Q24 100 24 80Z"
+        data-small="M24 50 H40 V78 Q40 88 50 88 H55 L68 104 H44 Q24 104 24 84Z"/>
+</svg>
