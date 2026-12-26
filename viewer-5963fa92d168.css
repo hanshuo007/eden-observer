@@ -164,6 +164,7 @@ button svg,.quick svg{width:19px;height:19px;fill:none;stroke:currentColor;strok
 .sheet dl div{padding:5px 0;border-bottom:1px solid var(--line);font-size:12px}
 .sheet dd{font-weight:610;margin:0}
 .sheet dt{color:var(--subdued)}
+.sheet .attribution{font-size:11px;line-height:1.55;color:var(--subdued);margin:10px 0 0}.attribution a{color:inherit;text-underline-offset:3px}
 .sheet p:last-child{margin-bottom:0}
 .sheet label{gap:8px;margin:14px 1px;font-size:12px}
 .sheet input{accent-color:var(--teal);min-width:0}

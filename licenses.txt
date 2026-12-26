@@ -1,3 +1,12 @@
+ChatGPT 白龙娘 · 标准版
+角色设计 ZipZipPipe https://www.pixiv.net/artworks/148186519
+原作 https://www.bilibili.com/video/BV1tE9XBbErS/?t=23
+3D 同人改编 AI Girls 3D (Tripo · AIGC)
+https://github.com/dora2114/ai-girls-3d/blob/main/models/chatgpt-classic/README.md
+https://github.com/dora2114/ai-girls-3d/blob/main/NOTICE.md
+Project EDEN 非商业观察演示 · 减面、重新绑定、衣料形变、纹理与顶点压缩。
+非官方项目。仅用于本页展示，模型和角色权利归各权利人所有，不授予再次分发许可。
+
 The MIT License
 
 Copyright © 2010-2026 three.js authors
