@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-IRjoJRc/2oQha1uwBZtrKNXP77JF7ZUdg/lcrwuNNcU='; connect-src 'self' wss://broker.connectmq.com:8084 wss://broker.emqx.io:8084; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-DLxC0yh+wQ692slXMdyPlME2WDRp1UMI3w0+pJMgkcA='; connect-src 'self' wss://broker.connectmq.com:8084 wss://broker.emqx.io:8084; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#e4e8eb">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -190,6 +190,7 @@ button svg,.quick svg{width:19px;height:19px;fill:none;stroke:currentColor;strok
 .sheet input[type=range]{flex:1}
 .sheet output{min-width:32px;text-align:right}
 .choice{background:var(--inset);border-radius:20px;margin-top:10px;padding:3px}
+.choice[hidden]{display:none}#weather button{padding:2px;font-size:clamp(10px,3.1vw,12px);white-space:nowrap}
 .choice button{flex:1;min-height:32px;border-radius:20px;font-size:12px;color:var(--subdued)}
 .choice button[aria-pressed=true]{background:var(--press);color:var(--primary);box-shadow:inset 0 1px 1px var(--rim),0 2px 6px rgb(var(--shadow)/.08);font-weight:650}
 #views{position:absolute;bottom:calc(var(--dock-h) + 13px);width:208px;padding:9px;backdrop-filter:blur(18px) saturate(1.12);background-color:rgb(var(--pane)/.6)}
@@ -229,7 +230,8 @@ button svg,.quick svg{width:19px;height:19px;fill:none;stroke:currentColor;strok
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(forced-colors:active),(prefers-reduced-transparency:reduce){.sandbox .glass{background:rgb(var(--pane));color:var(--ink);backdrop-filter:none}}
 </style>
-<script src="./viewer-85cb502e0963.js" defer></script>
+<script src="./viewer-dfee62d6bb1c.js" defer></script>
+<link rel="preload" href="./dragon-826f53a2e5ea.bin" as="fetch" crossorigin="anonymous" fetchpriority="high">
 </head>
 <body>
 <main id="stage" class="sandbox" data-palette="pearl" data-scene="shanshui" aria-label="EDEN-001 三维观察空间">
@@ -263,6 +265,7 @@ button svg,.quick svg{width:19px;height:19px;fill:none;stroke:currentColor;strok
       <div class="choice" role="group" aria-label="角色外观"><button id="matte">哑光白人体</button><button id="gpt">白龙娘</button></div>
       <label>角色也跟随桌面<input type="checkbox" id="followSkin"></label>
       <div class="choice"><button id="hill">山水实境</button><button id="grid">经典网格</button></div>
+      <div class="choice" id="weather" role="group" aria-label="本页山水光照和天气"></div>
       <div class="choice"><button id="pearl">雾银</button><button id="tide">墨青</button></div>
       <label>玻璃透光度 <input id="light" type="range" min="0" max="100" step="5" value="80" aria-label="玻璃透光度"><output id="percent">80%</output></label>
       <label>低负载渲染 <input id="lite" type="checkbox"></label>
