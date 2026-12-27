@@ -30,6 +30,12 @@ button svg,svg.lucide{flex:none;stroke-width:1.75}
  position:fixed;inset:0;isolation:isolate;overflow:hidden;user-select:none;
  background:#d1dcdd;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em;
 }
+/* 暮色山水的暗岩面与亮天空会依次经过镜片下方，保留文字对比度。 */
+.sandbox[data-scene=shanshui][data-palette=pearl]{
+ --surface:rgb(var(--base)/calc(1 - .515 * var(--clear)));
+ --mist:rgb(var(--pane)/calc(1 - .422 * var(--clear)));
+ --ink:#0d2628;--muted:#243d40;--subdued:#17363a;
+}
 .sandbox[data-palette=tide]{
  color-scheme:dark;
  --ink:#f6fbfa;--muted:#dae9ea;--subdued:#e4f0ee;--primary:#a8f2de;--focus:#9fe9d4;

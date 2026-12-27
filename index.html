@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-vvcfaL01zDfk8Xg/ZQ2Ii+W4+3gt3yDsZsqwRse+9Hk='; connect-src 'self' wss://broker.connectmq.com:8084 wss://broker.emqx.io:8084; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-IRjoJRc/2oQha1uwBZtrKNXP77JF7ZUdg/lcrwuNNcU='; connect-src 'self' wss://broker.connectmq.com:8084 wss://broker.emqx.io:8084; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#e4e8eb">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -42,6 +42,12 @@ button svg,svg.lucide{flex:none;stroke-width:1.75}
  --etch:inset 0 1px 1px var(--edge),inset 1px 0 1px var(--rim),inset 0 -1px 1px var(--fine),inset 0 -3px 6px var(--ridge),inset 0 0 0 1px var(--rim);
  position:fixed;inset:0;isolation:isolate;overflow:hidden;user-select:none;
  background:#d1dcdd;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+/* 暮色山水的暗岩面与亮天空会依次经过镜片下方，保留文字对比度。 */
+.sandbox[data-scene=shanshui][data-palette=pearl]{
+ --surface:rgb(var(--base)/calc(1 - .515 * var(--clear)));
+ --mist:rgb(var(--pane)/calc(1 - .422 * var(--clear)));
+ --ink:#0d2628;--muted:#243d40;--subdued:#17363a;
 }
 .sandbox[data-palette=tide]{
  color-scheme:dark;
@@ -223,7 +229,7 @@ button svg,.quick svg{width:19px;height:19px;fill:none;stroke:currentColor;strok
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(forced-colors:active),(prefers-reduced-transparency:reduce){.sandbox .glass{background:rgb(var(--pane));color:var(--ink);backdrop-filter:none}}
 </style>
-<script src="./viewer-a1bdcfdc2013.js" defer></script>
+<script src="./viewer-85cb502e0963.js" defer></script>
 </head>
 <body>
 <main id="stage" class="sandbox" data-palette="pearl" data-scene="shanshui" aria-label="EDEN-001 三维观察空间">
